@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+
+  50% {
+    background-position: 100% center;
+  }
+}
+
+
+.text-animation {
+  background: linear-gradient(
+    90deg,
+    #f53e3e,
+    #ff8c00,
+    #ffff00,
+    #00ff00,
+    #00ffff,
+    #ff00ff
+  );
+  background-size: 400% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: rainbowText 5s linear infinite;
+}
+
+
+
+.text-animation2 {
+  background: linear-gradient(
+    90deg,
+    #00ffff,
+    #ff00ff
+  );
+  background-size: 400% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: rainbowText 20s linear infinite;
+}
+@keyframes rainbowText {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 400% 50%;
+  }
+}
+
+
+.due-date {
+  color: #64748b;
+}
+
+.due-date-sooner {
+  display: inline-block;
+  font-weight: 700;
+  color: #f59e0b;
+  animation: dueSoon 2.5s ease-in-out infinite;
+}
+
+@keyframes dueSoon {
+  0%, 100% {
+    color: #f59e0b;
+    transform: scale(1);
+  }
+
+  50% {
+    color: #fbbf24;
+    transform: scale(1.020);
+  }
+}
+
+.due-date-overdue {
+  display: inline-block;
+  font-weight: 700;
+  color: #ef4444;
+  animation: dueAttention 2s ease-in-out infinite;
+}
+
+@keyframes dueAttention {
+  0%, 100% {
+    color: #ef4444;
+    transform: scale(1);
+  }
+
+  12% {
+    color: #ff7a00;
+    transform: scale(1.06);
+  }
+
+  24% {
+    color: #ef4444;
+    transform: scale(1);
+  }
+
+  75% {
+    color: #ef4444;
+    transform: scale(1);
+  }
+
+  87% {
+    color: #ff7a00;
+    transform: scale(1.04);
+  }
+}
+
